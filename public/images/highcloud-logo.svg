@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <!-- Orange gradient for H -->
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF9F43"/>
+      <stop offset="100%" stop-color="#E15A00"/>
+    </linearGradient>
+    <!-- Steel gradient for C -->
+    <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5A5A6A"/>
+      <stop offset="100%" stop-color="#2C2C38"/>
+    </linearGradient>
+    <!-- Excavator arm gradient -->
+    <linearGradient id="eg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFB347"/>
+      <stop offset="100%" stop-color="#E87010"/>
+    </linearGradient>
+    <!-- Orange glow on H -->
+    <filter id="hg" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="b"/>
+      <feFlood flood-color="#F47920" flood-opacity="0.65" result="c"/>
+      <feComposite in="c" in2="b" operator="in" result="g"/>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- Drop shadow for C -->
+    <filter id="ds" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- ── Cloud silhouette (orange outline, transparent fill) ── -->
+  <path
+    d="M18 42 Q17 28 27 24 Q29 14 38 14 Q44 8 52 10 Q60 6 64 14 Q72 13 74 21 Q80 22 79 30 Q78 36 72 34 L24 34 Q16 36 18 42 Z"
+    fill="none"
+    stroke="#F47920"
+    stroke-width="1.5"
+    stroke-linejoin="round"
+    opacity="0.55"
+  />
+
+  <!-- ── H letter (orange, bold) ── -->
+  <g filter="url(#hg)">
+    <!-- Left bar -->
+    <rect x="10" y="24" width="9" height="50" rx="2" fill="url(#og)"/>
+    <!-- Right bar -->
+    <rect x="38" y="24" width="9" height="50" rx="2" fill="url(#og)"/>
+    <!-- Crossbar -->
+    <rect x="10" y="44" width="37" height="8" rx="2" fill="url(#og)"/>
+  </g>
+
+  <!-- ── C letter (dark steel, orange rim) ── -->
+  <g filter="url(#ds)">
+    <path
+      d="M87 30 Q87 22 79 21 L52 21 L52 29 L76 29 Q80 29 80 33 L80 62 Q80 67 76 67 L52 67 L52 75 L79 75 Q87 74 87 66 Z"
+      fill="url(#sg)"
+    />
+    <path
+      d="M87 30 Q87 22 79 21 L52 21 L52 29 L76 29 Q80 29 80 33 L80 62 Q80 67 76 67 L52 67 L52 75 L79 75 Q87 74 87 66 Z"
+      fill="none"
+      stroke="#F47920"
+      stroke-width="1"
+      opacity="0.7"
+    />
+  </g>
+
+  <!-- ── Excavator arm (diagonal, orange) ── -->
+  <g filter="url(#ds)">
+    <!-- Main boom: upper-left to lower-right diagonal -->
+    <rect x="42" y="16" width="6" height="34" rx="3" fill="url(#eg)"
+          transform="rotate(-30 45 33)"/>
+    <!-- Stick -->
+    <rect x="52" y="46" width="5" height="24" rx="2.5" fill="url(#eg)"
+          transform="rotate(18 54.5 58)"/>
+    <!-- Bucket body -->
+    <path d="M60 68 L70 63 L73 70 L63 76 Z" fill="url(#eg)"/>
+    <!-- Bucket teeth -->
+    <line x1="62" y1="74" x2="59" y2="80" stroke="#F47920" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="66" y1="76" x2="64" y2="82" stroke="#F47920" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="70" y1="73" x2="68" y2="79" stroke="#F47920" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Pin joints -->
+    <circle cx="43" cy="24" r="3" fill="#0D0F14" stroke="#F47920" stroke-width="1.2"/>
+    <circle cx="43" cy="24" r="1.2" fill="#F47920"/>
+    <circle cx="56" cy="55" r="2.5" fill="#0D0F14" stroke="#F47920" stroke-width="1"/>
+    <circle cx="56" cy="55" r="1" fill="#F47920"/>
+    <circle cx="60" cy="68" r="2" fill="#0D0F14" stroke="#F47920" stroke-width="1"/>
+    <circle cx="60" cy="68" r="0.8" fill="#F47920"/>
+  </g>
+
+  <!-- ── Bottom accent bar ── -->
+  <line x1="10" y1="84" x2="90" y2="84" stroke="url(#og)" stroke-width="1.2" opacity="0.45"/>
+  <!-- Triple hash marks -->
+  <line x1="44" y1="81" x2="44" y2="87" stroke="#F47920" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="50" y1="81" x2="50" y2="87" stroke="#F47920" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="56" y1="81" x2="56" y2="87" stroke="#F47920" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
